@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- Task Review Form View -->
+    <record id="project_task_review_view_form" model="ir.ui.view">
+        <field name="name">project.task.review.view.form</field>
+        <field name="model">project.task.review</field>
+        <field name="arch" type="xml">
+            <form string="Task Review">
+                <sheet>
+                    <div class="review-animated-section">
+                        <div class="review-title">
+                            <field name="name" attrs="{'invisible': [('name', '=', False)]}"/>
+                        </div>
+                        <div class="review-meta">
+                            <div class="review-meta-item">
+                                <span class="review-section-label">Review Date</span>
+                                <field name="review_date"/>
+                            </div>
+                            <div class="review-meta-item">
+                                <span class="review-section-label">Reviewer</span>
+                                <field name="reviewer_id" required="1"/>
+                            </div>
+                            <div class="review-meta-item">
+                                <span class="review-section-label">Task</span>
+                                <field name="task_id"/>
+                            </div>
+                        </div>
+                        <div class="review-score">
+                            <span class="review-section-label">Score</span>
+                            <field name="score" widget="priority" options="{'max_priority': 5}"/>
+                        </div>
+                        <div class="review-notes">
+                            <span class="review-section-label">Notes</span>
+                            <field name="notes"/>
+                        </div>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <!-- Task Review Tree View -->
+    <record id="project_task_review_view_tree" model="ir.ui.view">
+        <field name="name">project.task.review.view.tree</field>
+        <field name="model">project.task.review</field>
+        <field name="arch" type="xml">
+            <tree string="Task Review">
+                <field name="name"/>
+                <field name="task_id"/>
+                <field name="score"/>
+            </tree>
+        </field>
+    </record>
+
+
+    <!-- Actions -->
+    <record id="project_task_review_action" model="ir.actions.act_window">
+        <field name="name">Task Review</field>
+        <field name="res_model">project.task.review</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- menu items -->
+    <menuitem
+        id="task_review_menu"
+        name="Task Reviews"
+        parent="project.menu_main_pm"
+        action="project_task_review_action"
+    />
+</odoo>
